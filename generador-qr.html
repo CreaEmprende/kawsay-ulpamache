@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generador de QR - KAWSAY</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<style>
+  body{font-family:system-ui,sans-serif;background:#F4EFE6;margin:0;padding:24px;color:#2A241C;}
+  .box{max-width:480px;margin:0 auto;background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 14px rgba(30,61,40,0.15);}
+  h1{font-size:1.3rem;color:#1E3D28;margin-top:0;}
+  p{font-size:.9rem;line-height:1.5;}
+  input{width:100%;padding:12px;border-radius:10px;border:1.5px solid #E7DEC9;font-size:1rem;margin:10px 0;box-sizing:border-box;}
+  button{width:100%;padding:12px;border:none;border-radius:10px;background:#2E5A3D;color:#fff;font-weight:700;font-size:1rem;cursor:pointer;}
+  button:active{opacity:.85;}
+  #resultado{text-align:center;margin-top:18px;}
+  #resultado canvas{max-width:100%;border-radius:10px;border:8px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.12);}
+  a.descarga{display:inline-block;margin-top:12px;color:#2E5A3D;font-weight:700;text-decoration:none;}
+  .nota{font-size:.78rem;color:#8a8478;margin-top:16px;}
+</style>
+</head>
+<body>
+  <div class="box">
+    <h1>📲 Generador de QR — App KAWSAY</h1>
+    <p>Pega aquí el <b>enlace de tu app ya publicada</b> (por ejemplo, tu enlace de GitHub Pages o Netlify) y genera el código QR que cualquier persona podrá escanear desde su celular para abrir e instalar la app.</p>
+    <input type="text" id="url" placeholder="https://tu-usuario.github.io/kawsay-ulpamache/">
+    <button onclick="generar()">Generar código QR</button>
+    <div id="resultado"></div>
+    <p class="nota">Este generador funciona en cualquier navegador (Chrome, Safari, Edge) y en cualquier dispositivo: celular, tablet o computadora. El QR final funcionará para cualquier persona que lo escanee, sin importar la marca de su teléfono.</p>
+  </div>
+
+<script>
+function generar(){
+  const url = document.getElementById('url').value.trim();
+  const cont = document.getElementById('resultado');
+  if(!url){ alert('Escribe primero el enlace de tu app.'); return; }
+  cont.innerHTML = '<canvas id="qrCanvas"></canvas>';
+  QRCode.toCanvas(document.getElementById('qrCanvas'), url, { width: 320, margin: 2, color:{dark:'#1E3D28', light:'#FFFFFF'} }, function (error) {
+    if (error){ cont.innerHTML = 'Ocurrió un error, verifica el enlace.'; return; }
+    const canvas = document.getElementById('qrCanvas');
+    const link = document.createElement('a');
+    link.href = canvas.toDataURL('image/png');
+    link.download = 'QR-KAWSAY.png';
+    link.className = 'descarga';
+    link.textContent = '⬇️ Descargar QR en PNG';
+    cont.appendChild(document.createElement('br'));
+    cont.appendChild(link);
+  });
+}
+</script>
+</body>
+</html>

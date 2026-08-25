@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KAWSAY - Del Caserío al Mercado</title>
+<meta name="description" content="App de emprendimiento escolar del caserío de Ulpamache, Sondorillo, Huancabamba - Piura.">
+<meta name="theme-color" content="#2E5A3D">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KAWSAY">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="brand">
+    <img src="icons/icon-192.png" alt="Logo KAWSAY">
+    <div class="brand-text">
+      <h1>KAWSAY</h1>
+      <span>Del Caserío al Mercado · Ulpamache</span>
+    </div>
+  </div>
+  <p class="header-sub">Emprendimiento escolar EPT · I.E. Ulpamache, Sondorillo — Huancabamba, Piura</p>
+</header>
+
+<main>
+
+  <div id="instalarBanner" class="instalar-banner" style="display:none;">
+    <span style="font-size:1.4rem;">📲</span>
+    <p>Instala KAWSAY en tu celular y úsala sin internet.</p>
+    <button class="btn small" id="btnInstalar">Instalar</button>
+  </div>
+
+  <!-- ============ INICIO ============ -->
+  <section class="tab active" id="tab-inicio">
+    <div class="card">
+      <span class="badge">Bienvenida</span>
+      <h2>Impulsando los productos de nuestro caserío</h2>
+      <p>KAWSAY es una aplicación creada por estudiantes de Educación para el Trabajo (EPT) para que las familias de <b>Ulpamache</b> vendan sus productos a un precio justo, lleven las cuentas de su negocio, ahorren en comunidad y muestren nuestra riqueza turística — todo <b>sin necesidad de internet permanente</b>.</p>
+      <div style="margin-top:8px;">
+        <span class="pill">🥔 Papa nativa</span>
+        <span class="pill">🧀 Lácteos</span>
+        <span class="pill">🧶 Artesanía</span>
+        <span class="pill">🐑 Ganadería</span>
+        <span class="pill">🏞️ Turismo</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>¿Por qué esta app?</h3>
+      <p style="font-size:.86rem;">En Ulpamache la señal de internet es débil o no llega a todas las casas. Por eso KAWSAY guarda toda tu información <b>en tu propio celular</b> y solo necesita conexión un momento — cuando subes a la loma o vas al pueblo — para compartir por WhatsApp.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="text-align:center;">
+        <div style="font-size:1.6rem;">🛒</div>
+        <h3>Vitrina</h3>
+        <p style="font-size:.78rem;">Publica y encuentra productos</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:1.6rem;">🧮</div>
+        <h3>Mi Negocio</h3>
+        <p style="font-size:.78rem;">Calcula costos y ganancias</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:1.6rem;">🤝</div>
+        <h3>Ahorro Comunal</h3>
+        <p style="font-size:.78rem;">Organiza tu fondo o pandero</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:1.6rem;">🏞️</div>
+        <h3>Ruta Turística</h3>
+        <p style="font-size:.78rem;">Conoce y comparte Ulpamache</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VITRINA ============ -->
+  <section class="tab" id="tab-vitrina">
+    <div class="card">
+      <span class="badge">Vitrina de productos</span>
+      <h2>Publica lo que produces</h2>
+      <form id="formProducto">
+        <label>Nombre del producto</label>
+        <input type="text" id="pNombre" placeholder="Ej. Papa nativa Peruanita" required>
+
+        <label>Categoría</label>
+        <select id="pCategoria">
+          <option>Papa nativa</option>
+          <option>Otros tubérculos</option>
+          <option>Lácteos (queso, yogurt)</option>
+          <option>Ganadería (ovino, vacuno)</option>
+          <option>Artesanía / tejidos</option>
+          <option>Otro</option>
+        </select>
+
+        <div class="grid-2">
+          <div>
+            <label>Precio (S/)</label>
+            <input type="number" id="pPrecio" min="0" step="0.10" placeholder="0.00" required>
+          </div>
+          <div>
+            <label>Unidad</label>
+            <select id="pUnidad">
+              <option>por arroba</option>
+              <option>por kilo</option>
+              <option>por saco</option>
+              <option>por unidad</option>
+              <option>por docena</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Cantidad disponible</label>
+        <input type="text" id="pCantidad" placeholder="Ej. 5 arrobas">
+
+        <label>Foto del producto (opcional)</label>
+        <input type="file" id="pFoto" accept="image/*" capture="environment">
+
+        <label>N° de celular / WhatsApp del productor</label>
+        <input type="tel" id="pCelular" placeholder="9XXXXXXXX" required>
+
+        <button type="submit" class="btn block">➕ Publicar producto</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Productos publicados</h2>
+      <div id="listaProductos"></div>
+    </div>
+  </section>
+
+  <!-- ============ PRECIO JUSTO ============ -->
+  <section class="tab" id="tab-precios">
+    <div class="card">
+      <span class="badge">Precio Justo</span>
+      <h2>Tablero de precios de referencia</h2>
+      <p style="font-size:.85rem;">Actualiza estos precios cuando la comunidad se reúna o alguien traiga información del mercado de Huancabamba o Piura. Así nadie vende "a ciegas" ni es engañado por el intermediario.</p>
+      <table id="tablaPrecios">
+        <thead><tr><th>Producto</th><th>Precio ref.</th><th>Actualizado</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <button class="btn secondary block" id="btnAgregarPrecio">➕ Agregar producto al tablero</button>
+    </div>
+  </section>
+
+  <!-- ============ MI NEGOCIO ============ -->
+  <section class="tab" id="tab-negocio">
+    <div class="card">
+      <span class="badge">Mi Negocio</span>
+      <h2>Calculadora de costos y ganancia</h2>
+      <p style="font-size:.85rem;">Herramienta del curso de EPT: úsala para saber si tu emprendimiento realmente gana dinero.</p>
+
+      <label>Costos fijos del mes (S/) — alquiler, transporte fijo, etc.</label>
+      <input type="number" id="costoFijo" min="0" step="0.10" placeholder="0.00">
+
+      <label>Costo variable por unidad (S/) — insumos, empaque, flete por unidad</label>
+      <input type="number" id="costoVariable" min="0" step="0.10" placeholder="0.00">
+
+      <label>Precio de venta por unidad (S/)</label>
+      <input type="number" id="precioVenta" min="0" step="0.10" placeholder="0.00">
+
+      <label>Unidades que esperas vender al mes</label>
+      <input type="number" id="unidadesVenta" min="0" step="1" placeholder="0">
+
+      <button class="btn block" id="btnCalcularNegocio">Calcular</button>
+
+      <div id="resultadoNegocio"></div>
+    </div>
+  </section>
+
+  <!-- ============ AHORRO COMUNAL ============ -->
+  <section class="tab" id="tab-ahorro">
+    <div class="card">
+      <span class="badge">Ahorro Comunal</span>
+      <h2>Fondo rotativo / Pandero escolar</h2>
+      <p style="font-size:.85rem;">Registra a los integrantes de tu grupo de ahorro y cuánto debe aportar cada uno. La app calcula el turno de cobro automáticamente.</p>
+
+      <div class="grid-2">
+        <div>
+          <label>Nombre del integrante</label>
+          <input type="text" id="miembroNombre" placeholder="Nombre">
+        </div>
+        <div>
+          <label>Aporte semanal (S/)</label>
+          <input type="number" id="miembroAporte" min="0" step="0.10" placeholder="0.00">
+        </div>
+      </div>
+      <button class="btn secondary block" id="btnAgregarMiembro">➕ Agregar integrante</button>
+
+      <div id="listaMiembros" style="margin-top:10px;"></div>
+      <div id="turnoActual"></div>
+    </div>
+  </section>
+
+  <!-- ============ RUTA TURÍSTICA ============ -->
+  <section class="tab" id="tab-turismo">
+    <div class="card">
+      <span class="badge">Ruta Turística</span>
+      <h2>Conoce Ulpamache</h2>
+      <p style="font-size:.85rem;">Ulpamache está en el distrito de Sondorillo, provincia de Huancabamba, en las alturas de Piura. Aquí algunos atractivos que podemos mostrar al visitante:</p>
+    </div>
+
+    <div class="card">
+      <h3>🗿 Sitio arqueológico "Los Jaguares de Mitupampa"</h3>
+      <p style="font-size:.85rem;">Petroglifos y evidencia arqueológica en la zona de Sondorillo. Una oportunidad para el turismo cultural y rural si se organiza con guías de la comunidad.</p>
+    </div>
+    <div class="card">
+      <h3>🌄 Paisaje de la microcuenca Uchupata</h3>
+      <p style="font-size:.85rem;">Parcelas de papa nativa, andenería y paisaje altoandino: ideal para turismo vivencial y agroecológico.</p>
+    </div>
+    <div class="card">
+      <h3>🥾 Cómo llegar</h3>
+      <p style="font-size:.85rem;">Desde Huancabamba hacia el distrito de Sondorillo, y luego por trocha carrozable hasta el caserío de Ulpamache (sector Chilcapún). Se recomienda coordinar con la comunidad o la municipalidad antes de la visita.</p>
+    </div>
+
+    <div class="card">
+      <h3>📣 Comparte tu comunidad</h3>
+      <p style="font-size:.85rem;">Comparte fotos y videos de Ulpamache con tus contactos para promover el turismo rural.</p>
+      <a class="btn whatsapp block" href="https://wa.me/?text=Conoce%20Ulpamache%2C%20caser%C3%ADo%20de%20Sondorillo%20-%20Huancabamba%2C%20Piura%3A%20papa%20nativa%2C%20paisajes%20andinos%20y%20el%20sitio%20arqueol%C3%B3gico%20Los%20Jaguares%20de%20Mitupampa." target="_blank" style="text-decoration:none;display:block;text-align:center;color:#fff;">📤 Compartir por WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- ============ CLIMA Y SIEMBRA ============ -->
+  <section class="tab" id="tab-clima">
+    <div class="card">
+      <span class="badge">Clima y Siembra</span>
+      <h2>Calendario referencial de la papa nativa</h2>
+      <p style="font-size:.85rem;">Guía general para la siembra y cosecha en zonas altoandinas. Ajusta siempre según el saber local y el clima real de cada campaña.</p>
+      <div class="calendar" id="calendarioSiembra"></div>
+    </div>
+
+    <div class="card">
+      <h3>❄️ Alerta manual de helada</h3>
+      <p style="font-size:.85rem;">Sin señal no hay pronóstico automático — pero puedes activar un recordatorio para revisar el cielo y proteger tus cultivos en las noches más frías (mayo–agosto).</p>
+      <label>
+        <input type="checkbox" id="alertaHelada" style="width:auto;display:inline-block;margin-right:6px;">
+        Activar recordatorio de temporada de heladas
+      </label>
+      <div id="estadoAlerta" style="margin-top:8px;font-size:.82rem;"></div>
+    </div>
+
+    <div class="card">
+      <h3>🌱 Buenas prácticas agroecológicas</h3>
+      <ul style="font-size:.85rem;padding-left:18px;margin:0;">
+        <li>Rota los cultivos para conservar el suelo.</li>
+        <li>Guarda semilla de tus mejores papas nativas.</li>
+        <li>Usa abono orgánico (guano, compost) cuando sea posible.</li>
+        <li>Protege las cabeceras de agua y bosques cercanos.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ AJUSTES ============ -->
+  <section class="tab" id="tab-ajustes">
+    <div class="card">
+      <span class="badge">Ajustes</span>
+      <h2>Datos y respaldo</h2>
+      <p style="font-size:.85rem;">Toda tu información se guarda solo en este celular. Exporta un respaldo de vez en cuando para no perder tus datos.</p>
+      <button class="btn secondary block" id="btnExportar">⬇️ Exportar respaldo (.json)</button>
+      <label style="margin-top:10px;">Importar respaldo</label>
+      <input type="file" id="inputImportar" accept="application/json">
+      <button class="btn danger block" id="btnLimpiar">🗑️ Borrar todos los datos</button>
+    </div>
+
+    <div class="card">
+      <h3>Acerca de KAWSAY</h3>
+      <p style="font-size:.82rem;">Proyecto de emprendimiento — Concurso Escolar de Educación para el Trabajo "Crea y Emprende" 2026. Caserío de Ulpamache, distrito de Sondorillo, provincia de Huancabamba, región Piura, Perú.</p>
+      <p style="font-size:.72rem;color:#999;">Versión 1.0 · Funciona sin conexión a internet (PWA)</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="tabbar">
+  <button data-tab="inicio" class="active"><span class="ico">🏠</span>Inicio</button>
+  <button data-tab="vitrina"><span class="ico">🛒</span>Vitrina</button>
+  <button data-tab="precios"><span class="ico">💰</span>Precios</button>
+  <button data-tab="negocio"><span class="ico">🧮</span>Negocio</button>
+  <button data-tab="ahorro"><span class="ico">🤝</span>Ahorro</button>
+  <button data-tab="turismo"><span class="ico">🏞️</span>Turismo</button>
+  <button data-tab="clima"><span class="ico">🌱</span>Siembra</button>
+  <button data-tab="ajustes"><span class="ico">⚙️</span>Ajustes</button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
